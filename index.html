@@ -1,0 +1,710 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Handmade Sarling | باقات ورد يدوية الصنع - كتالوج وسلة ودفع إلكتروني</title>
+    <meta name="description" content="متجر سارلنغ لتصميم وبيع باقات الورد الستان والفوم والصناعي - دفع إلكتروني آمن">
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ========== المتغيرات والألوان ========== */
+        :root {
+            --primary-green: #2d6a4f;
+            --dark-green: #1b4332;
+            --light-green: #d8f3dc;
+            --accent-pink: #d4a373;
+            --dark-pink: #b5835a;
+            --soft-cream: #fefae0;
+            --text-dark: #2d3e2f;
+            --text-light: #5a6e5d;
+            --card-bg: #fefae0e6;
+            --shadow-soft: 0 8px 25px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 15px 35px rgba(0, 0, 0, 0.2);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --radius-lg: 25px;
+            --radius-md: 18px;
+            --radius-sm: 12px;
+            --star-gold: #ffc107;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-image: url('images/8.png');
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+            font-family: 'Tajawal', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        p { font-size: 1.1rem; margin: 15px 0; text-align: center; }
+        
+        /* جعل العناوين الرئيسية في المنتصف */
+        h1 { 
+            color: var(--dark-green); 
+            text-align: center; 
+            font-size: 2.5rem; 
+            margin: 20px auto; 
+            border-bottom: 3px solid var(--accent-pink); 
+            display: inline-block; 
+            width: auto; 
+            padding-bottom: 10px;
+            text-align: center;
+        }
+        .title-center {
+            text-align: center;
+            width: 100%;
+        }
+        
+        h2 { color: var(--primary-green); text-align: center; font-size: 1.8rem; margin: 30px 0 20px; display: flex; align-items: center; justify-content: center; gap: 12px; }
+        h3 { color: var(--dark-green); text-align: center; font-size: 1.4rem; margin: 20px 0; background: rgba(45,106,79,0.1); padding: 10px 20px; border-radius: var(--radius-md); }
+
+        /* ========== سلة المشتريات ========== */
+        .cart-sidebar {
+            position: fixed; left: 0; top: 0; width: 360px; height: 100vh;
+            background: rgba(30, 30, 30, 0.95); backdrop-filter: blur(15px);
+            z-index: 1001; transform: translateX(-100%); transition: 0.4s ease;
+            color: white; display: flex; flex-direction: column;
+            border-left: 2px solid var(--accent-pink); box-shadow: 5px 0 25px rgba(0,0,0,0.3);
+        }
+        .cart-sidebar.open { transform: translateX(0); }
+        .cart-header { padding: 20px; background: var(--dark-green); display: flex; justify-content: space-between; align-items: center; font-size: 1.3rem; }
+        .cart-items { flex: 1; overflow-y: auto; padding: 15px; }
+        .cart-item { display: flex; gap: 12px; margin-bottom: 15px; background: rgba(255,255,255,0.1); border-radius: var(--radius-sm); padding: 10px; align-items: center; }
+        .cart-item-img { width: 55px; height: 55px; object-fit: cover; border-radius: 12px; }
+        .cart-item-details { flex: 1; }
+        .cart-item-title { font-weight: bold; font-size: 0.9rem; }
+        .cart-item-price { color: var(--accent-pink); }
+        .cart-qty-btn { background: var(--accent-pink); border: none; color: #333; width: 25px; border-radius: 50%; cursor: pointer; font-weight: bold; margin: 0 3px; }
+        .cart-item-remove { background: #e74c3c; border: none; color: white; border-radius: 50%; width: 28px; height: 28px; cursor: pointer; }
+        .cart-footer { padding: 20px; background: var(--dark-green); }
+        .total-price { font-size: 1.3rem; margin-bottom: 15px; text-align: center; }
+        .checkout-btn { background: #ff8c00; width: 100%; padding: 12px; border: none; border-radius: 30px; font-weight: bold; cursor: pointer; color: white; margin-top: 10px; }
+        .cart-icon-fixed {
+            position: fixed; left: 20px; bottom: 100px; background: var(--primary-green);
+            width: 55px; height: 55px; border-radius: 50%; display: flex;
+            align-items: center; justify-content: center; color: white; font-size: 1.6rem;
+            cursor: pointer; z-index: 999; box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            transition: 0.2s; border: 2px solid var(--accent-pink);
+        }
+        .cart-icon-fixed:hover { transform: scale(1.05); }
+        .cart-count { position: absolute; top: -5px; right: -5px; background: #e74c3c; color: white; border-radius: 50%; width: 22px; height: 22px; font-size: 12px; display: flex; align-items: center; justify-content: center; }
+
+        /* ========== مودال الدفع الإلكتروني ========== */
+        .payment-modal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85); z-index: 1100; justify-content: center;
+            align-items: center; font-family: 'Tajawal', sans-serif;
+        }
+        .payment-modal.active { display: flex; }
+        .payment-card {
+            background: var(--soft-cream); max-width: 450px; width: 90%;
+            border-radius: 30px; padding: 30px; text-align: center; color: var(--text-dark);
+            border: 2px solid var(--accent-pink);
+        }
+        .payment-card h3 { margin-bottom: 20px; color: var(--dark-green); }
+        .payment-card input { width: 100%; margin: 12px 0; padding: 12px; border-radius: 20px; border: 1px solid #ccc; font-family: 'Tajawal', sans-serif; }
+        .pay-submit { background: linear-gradient(135deg, var(--primary-green), var(--dark-green)); color: white; border: none; padding: 12px; border-radius: 30px; width: 100%; font-weight: bold; cursor: pointer; margin-top: 10px; }
+        .pay-cancel { background: #b5835a; color: white; border: none; padding: 12px; border-radius: 30px; width: 100%; font-weight: bold; cursor: pointer; margin-top: 10px; }
+
+        /* ========== أيقونات التواصل ========== */
+        .social-icons-row {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin: 40px 0 30px;
+        }
+        .social-icon-circle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+            border-radius: 50%;
+            color: white;
+            font-size: 2rem;
+            transition: var(--transition);
+            text-decoration: none;
+            box-shadow: var(--shadow-soft);
+            border: 2px solid var(--accent-pink);
+        }
+        .social-icon-circle:hover { transform: translateY(-5px) scale(1.05); background: var(--dark-green); }
+
+        /* ========== النموذج (بدون أي تغيير - محفوظ بالكامل) ========== */
+        form {
+            background: var(--card-bg);
+            backdrop-filter: blur(8px);
+            max-width: 550px;
+            margin: 30px auto;
+            padding: 35px;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            border: 1px solid var(--accent-pink);
+        }
+        label {
+            display: block;
+            margin: 18px 0 8px;
+            color: var(--dark-green);
+            font-weight: 600;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1.05rem;
+        }
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        input[type="tel"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid var(--accent-pink);
+            border-radius: var(--radius-sm);
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.7);
+            font-family: 'Tajawal', sans-serif;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-green);
+        }
+        .form-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        input[type="submit"], input[type="reset"] {
+            background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: var(--transition);
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1rem;
+        }
+        input[type="reset"] {
+            background: linear-gradient(135deg, #b5835a, #9c6644);
+        }
+
+        /* تنسيق رفع الملف */
+        .file-upload-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 10px;
+            font-family: 'Tajawal', sans-serif;
+            flex-wrap: wrap;
+        }
+        .file-input {
+            display: none;
+        }
+        .custom-file-btn {
+            background-color: #2d5a4e;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 2px solid #2d5a4e;
+            font-family: 'Tajawal', sans-serif;
+        }
+        .custom-file-btn:hover {
+            background-color: transparent;
+            color: #2d5a4e;
+        }
+        .file-name {
+            color: #666;
+            font-size: 0.95rem;
+            font-style: italic;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .info-section {
+            background: var(--card-bg);
+            backdrop-filter: blur(8px);
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: var(--radius-md);
+            border-right: 4px solid var(--accent-pink);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .catalog-section, .video-section, .reviews-section {
+            background: rgba(254, 250, 205, 0.3);
+            backdrop-filter: blur(5px);
+            border-radius: var(--radius-lg);
+            padding: 35px 25px;
+            margin: 40px 0;
+            border: 1px solid var(--accent-pink);
+        }
+        .filter-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 30px 0; }
+        .filter-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--accent-pink);
+            padding: 10px 22px;
+            border-radius: 35px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .filter-btn.active, .filter-btn:hover { background: linear-gradient(135deg, var(--primary-green), var(--dark-green)); color: white; }
+        .catalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 28px; margin: 20px 0; }
+        .product-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition);
+            cursor: pointer;
+            border: 1px solid var(--accent-pink);
+        }
+        .product-card:hover { transform: translateY(-10px); }
+        .product-image { height: 240px; overflow: hidden; }
+        .product-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .product-card:hover .product-image img { transform: scale(1.05); }
+        .product-info { padding: 20px; text-align: center; }
+        .product-title { font-size: 1.2rem; font-weight: bold; color: var(--dark-green); }
+        .product-price { font-size: 1.3rem; font-weight: bold; color: var(--dark-pink); margin: 10px 0; }
+        .btn-order-cart {
+            background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            margin-top: 10px;
+        }
+        .pagination { display: flex; justify-content: center; gap: 12px; margin: 40px 0; }
+        .page-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--accent-pink);
+            padding: 8px 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .page-btn.active { background: linear-gradient(135deg, var(--primary-green), var(--dark-green)); color: white; }
+        .products-count { text-align: center; font-size: 1.1rem; margin: 15px 0; font-weight: bold; }
+
+        /* التقييمات */
+        .stars-container { display: flex; justify-content: center; gap: 15px; margin: 20px 0; direction: ltr; }
+        .star { font-size: 3rem; cursor: pointer; transition: var(--transition); color: #e4e5e9; }
+        .star.selected, .star:hover { color: var(--star-gold); transform: scale(1.1); }
+        .review-form { max-width: 500px; margin: 30px auto; padding: 25px; background: var(--card-bg); border-radius: var(--radius-md); }
+        .submit-review-btn { background: linear-gradient(135deg, var(--primary-green), var(--dark-green)); color: white; border: none; padding: 12px; border-radius: 30px; width: 100%; cursor: pointer; font-weight: bold; }
+        .review-item { background: var(--card-bg); padding: 20px; margin: 15px 0; border-radius: var(--radius-md); border: 1px solid var(--accent-pink); }
+        .average-rating { text-align: center; margin-bottom: 30px; padding: 20px; background: var(--card-bg); border-radius: var(--radius-md); }
+        .video-grid { display: flex; justify-content: center; flex-wrap: wrap; gap: 25px; margin: 30px auto; }
+        .video-wrapper { border-radius: var(--radius-md); overflow: hidden; background: var(--card-bg); padding: 10px; border: 1px solid var(--accent-pink); transition: var(--transition); }
+        .video-wrapper:hover { transform: scale(1.03); }
+        video { width: 200px; height: 400px; object-fit: cover; border-radius: var(--radius-sm); display: block; }
+        .back-to-top {
+            position: fixed; bottom: 30px; right: 20px; background: var(--primary-green);
+            width: 45px; height: 45px; border-radius: 50%; display: flex;
+            align-items: center; justify-content: center; color: white;
+            text-decoration: none; opacity: 0; transition: 0.3s; z-index: 99;
+        }
+        .back-to-top.visible { opacity: 1; }
+        .alert { padding: 15px; border-radius: var(--radius-sm); margin: 15px 0; display: none; }
+        .alert.success { background: #d4edda; color: #155724; display: block; }
+
+        @media (max-width: 768px) {
+            .cart-sidebar { width: 100%; }
+            .social-icon-circle { width: 50px; height: 50px; font-size: 1.5rem; }
+            video { width: 160px; height: 320px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- سلة المشتريات الجانبية -->
+<div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+        <span><i class="fas fa-shopping-basket"></i> سلة المشتريات</span>
+        <i class="fas fa-times" style="cursor:pointer;" onclick="toggleCart()"></i>
+    </div>
+    <div class="cart-items" id="cartItemsContainer">
+        <p style="text-align:center; padding:20px;">السلة فارغة 🛒</p>
+    </div>
+    <div class="cart-footer">
+        <div class="total-price" id="cartTotalPrice">الإجمالي: 0 جنيه</div>
+        <button class="checkout-btn" onclick="openPaymentModal()"><i class="fas fa-credit-card"></i> الدفع الإلكتروني</button>
+    </div>
+</div>
+
+<!-- مودال الدفع الإلكتروني -->
+<div class="payment-modal" id="paymentModal">
+    <div class="payment-card">
+        <h3><i class="fas fa-lock"></i> الدفع الإلكتروني</h3>
+        <p>المبلغ المستحق: <strong id="paymentAmount">0</strong> جنيه</p>
+        <input type="text" id="cardName" placeholder="الاسم على البطاقة" required>
+        <input type="text" id="cardNumber" placeholder="رقم البطاقة (16 رقم)" maxlength="19">
+        <input type="text" id="expiry" placeholder="MM/YY">
+        <input type="text" id="cvv" placeholder="CVV" maxlength="4">
+        <button class="pay-submit" onclick="processPayment()"><i class="fas fa-check-circle"></i> تأكيد الدفع</button>
+        <button class="pay-cancel" onclick="closePaymentModal()"><i class="fas fa-times"></i> إلغاء</button>
+    </div>
+</div>
+
+<!-- أيقونة السلة الثابتة -->
+<div class="cart-icon-fixed" onclick="toggleCart()">
+    <i class="fas fa-shopping-cart"></i>
+    <span class="cart-count" id="cartCountBadge">0</span>
+</div>
+
+<a href="#" class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></a>
+
+<!-- عنوان الصفحة في المنتصف -->
+<div class="title-center">
+    <h1>🌸 HANDMADE SARLING 🌸</h1>
+</div>
+<p><strong>متخصصون في تصميم باقات الورد الستان - الفوم - الصناعي - نيون | هدايا فريدة لكل المناسبات | دفع إلكتروني آمن</strong></p>
+
+<!-- كتالوج المنتجات -->
+<div class="catalog-section">
+    <h2><i class="fas fa-book-open"></i> كتالوج المنتجات</h2>
+    <div class="filter-buttons" id="filterButtons">
+        <button class="filter-btn active" data-filter="all">الكل</button>
+        <button class="filter-btn" data-filter="satin">ستان</button>
+        <button class="filter-btn" data-filter="foam">فوم</button>
+        <button class="filter-btn" data-filter="artificial">صناعي</button>
+        <button class="filter-btn" data-filter="neon">نيون</button>
+        <button class="filter-btn" data-filter="eid">عيدية</button>
+        <button class="filter-btn" data-filter="memory">تذكارية</button>
+        <button class="filter-btn" data-filter="wedding">زفاف</button>
+    </div>
+    <div class="products-count" id="productsCount">عرض 0 منتج</div>
+    <div class="catalog-grid" id="catalogGrid"></div>
+    <div class="pagination" id="pagination"></div>
+</div>
+
+<!-- الفيديوهات (جميعها 8 فيديوهات كاملة) -->
+<div class="video-section">
+    <h2><i class="fas fa-video"></i> فيديوهات المنتجات</h2>
+    <div class="video-grid">
+        <div class="video-wrapper"><video controls loop muted preload="metadata" poster="images/IMG-20250921-WA0025.jpg"><source src="ved.mp3/WhatsApp Video 2025-12-27 at 11.03.59 PM.mp4" type="video/mp4"></video></div>
+        <div class="video-wrapper"><video controls loop muted preload="metadata" poster="images/IMG-20251114-WA0160.jpg"><source src="ved.mp3/بلي.mp4" type="video/mp4"></video></div>
+        <div class="video-wrapper"><video controls loop muted preload="metadata" poster="images/IMG-20251015-WA0002.jpg"><source src="ved.mp3/unique__flowers__ - 7622789793461685525.mp4" type="video/mp4"></video></div>
+        <div class="video-wrapper"><video controls loop muted preload="metadata" poster="images/IMG-20251122-WA0024.jpg"><source src="ved.mp3/Download (12).mp4" type="video/mp4"></video></div>
+        <div class="video-wrapper"><video controls loop muted preload="metadata" poster="images/WhatsApp Image 2026-01-10 at 11.27.15 PM (1).jpeg"><source src="ved.mp3/Download (7).mp4" type="video/mp4"></video></div>
+        <div class="video-wrapper"><video controls loop muted preload="metadata" poster="images/IMG-20251130-WA0375.jpg"><source src="ved.mp3/Download (10).mp4" type="video/mp4"></video></div>
+        <div class="video-wrapper"><video controls loop muted preload="metadata" poster="images/IMG-20251030-WA0009.jpg"><source src="ved.mp3/Download.mp4" type="video/mp4"></video></div>
+        <div class="video-wrapper"><video controls loop muted preload="metadata" poster="images/ad40943007b5ccb1b634aa05d9682875.jpg"><source src="ved.mp3/jemy_store_ - 7597940062516530439.mp4" type="video/mp4"></video></div>
+    </div>
+</div>
+
+<!-- أقسام المعلومات والمضمون -->
+<div class="info-section"><h3><i class="fas fa-info-circle"></i> معلومات عنا</h3><p><strong>نحن في SARLING متخصصون في تصميم وبيع باقات الورد، نسعى لتقديم أجمل وأفخم التصاميم لعملائنا الكرام.</strong></p></div>
+<div class="info-section"><h3><i class="fas fa-bullseye"></i> مضموننا</h3><p><strong>✔️ تصاميم فريدة ومبتكرة<br>✔️ خدمة عملاء متميزة<br>✔️ توصيل سريع وآمن<br>✔️ دفع إلكتروني آمن</strong></p></div>
+
+<!-- نموذج الطلب (العنوان في المنتصف) -->
+<div class="title-center">
+    <h1>📋 اطلبي باقتك الآن</h1>
+</div>
+<div id="formAlert" class="alert"></div>
+
+<form id="orderForm">
+    <h2><i class="fas fa-clipboard-list"></i> بيانات الطلب</h2>
+    <label> اسم العميل *</label>
+    <input type="text" id="username" required>
+    <label> الهاتف *</label>
+    <input type="tel" id="phone" required pattern="^01[0125][0-9]{8}$">
+    <label> العنوان *</label>
+    <textarea id="address" required rows="2"></textarea>
+    
+    <label for="flowerColor">اختر لون الورود </label>
+    <input type="color" id="flowerColor" name="flowerColor" >
+
+    <label> نوع الباقة *</label>
+    <select id="bouquetType" required>
+        <option value="">-- اختر النوع --</option>
+        <option value="satin">ستان</option>
+        <option value="foam">فوم</option>
+        <option value="artificial">صناعي</option>
+        <option value="neon">نيون</option>
+        <option value="wedding">زفاف</option>
+        <option value="memory">تذكارية</option>
+        <option value="eid">عيدية</option>
+    </select>
+    <label> عدد الورود</label>
+    <input type="number" id="quantity" min="1" max="100" value="1">
+    <label for="quantity">الكمية  </label>
+    <input type="number" id="quantity2" name="quantity" min="0" max="1000" value="0">
+
+    <label> تفاصيل إضافية</label>
+    <textarea id="details" rows="3" placeholder="أي تفاصيل إضافية..."></textarea>
+    
+    <!-- حاوية لزر رفع الملف -->
+    <div class="file-upload-wrapper">
+        <input type="file" id="fileInput" class="file-input" accept="image/*">
+        <label for="fileInput" class="custom-file-btn">
+            <span class="icon"></span> اختر صورة
+        </label>
+        <span id="fileName" class="file-name">لم يتم اختيار ملف</span>
+    </div>
+    <div class="form-buttons">
+        <input type="submit" value=" إرسال الطلب">
+        <input type="reset" value=" إعادة تعيين">
+    </div>
+</form>
+
+<!-- التقييمات -->
+<div class="reviews-section">
+    <h2><i class="fas fa-star"></i> تقييم العملاء</h2>
+    <div class="average-rating" id="averageRating"><div class="big-stars" id="avgStarsDisplay">☆☆☆☆☆</div><div class="rating-value" id="avgRatingValue">0.0</div><div>من 5 نجوم</div><div id="totalReviews">0 تقييم</div></div>
+    <div class="rating-container"><h3>قيمينا</h3><div class="stars-container" id="starRatingContainer"><i class="fas fa-star star" data-value="1"></i><i class="fas fa-star star" data-value="2"></i><i class="fas fa-star star" data-value="3"></i><i class="fas fa-star star" data-value="4"></i><i class="fas fa-star star" data-value="5"></i></div><div class="rating-text" id="ratingText">اضغط على النجمة لتقييمنا</div></div>
+    <div class="review-form"><input type="text" id="reviewerName" placeholder="اسمك"><textarea id="reviewComment" rows="2" placeholder="شاركينا رأيك"></textarea><button class="submit-review-btn" onclick="submitReview()">أضف تقييم</button></div>
+    <div id="reviewsList" style="max-width:600px; margin:20px auto;"></div>
+</div>
+
+<!-- الشعار -->
+<div style="text-align: center; margin: 30px 0;">
+    <img src="images/sarling.png" alt="شعار سارلنغ" height="200" width="200" style="border-radius: 50%; box-shadow: var(--shadow-hover); border: 3px solid var(--accent-pink);">
+</div>
+
+<!-- اقتباس ختامي -->
+<h3><em><q>سارلنغ ..... حيث تبدأ الفكرة بهدوء وتكتمل بثقة</q></em></h3>
+
+<!-- أيقونات التواصل (فيس وواتس) بعد الاقتباس -->
+<div class="social-icons-row">
+    <a href="https://www.facebook.com/profile.php?id=61568573774663" target="_blank" class="social-icon-circle"><i class="fab fa-facebook-f"></i></a>
+    <a href="https://wa.me/201127359396" target="_blank" class="social-icon-circle"><i class="fab fa-whatsapp"></i></a>
+</div>
+
+<!-- ========== الصوت الخلفي (تم إرجاعه وتشغيله تلقائياً عند أول تفاعل) ========== -->
+<audio id="backgroundAudio" preload="auto" style="display: none;">
+    <source src="ved.mp3/ttsreader_file.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    // ========== تشغيل الصوت الخلفي ==========
+    const audio = document.getElementById('backgroundAudio');
+    let audioPlayed = false;
+    
+    function playBackgroundAudio() {
+        if (!audioPlayed && audio) {
+            audio.play().then(() => {
+                audioPlayed = true;
+                console.log("✅ تم تشغيل الموسيقى الخلفية");
+            }).catch(e => {
+                console.log("⚠️ لم يتم تشغيل الصوت تلقائياً بسبب سياسة المتصفح، لكنه سيعمل عند أول نقرة");
+            });
+        }
+    }
+    
+    // تشغيل الصوت عند أول نقرة أو لمسة من المستخدم
+    function initAudioOnInteraction() {
+        playBackgroundAudio();
+        document.removeEventListener('click', initAudioOnInteraction);
+        document.removeEventListener('touchstart', initAudioOnInteraction);
+    }
+    
+    document.addEventListener('click', initAudioOnInteraction);
+    document.addEventListener('touchstart', initAudioOnInteraction);
+    
+    // محاولة تشغيل الصوت تلقائياً عند تحميل الصفحة (قد لا تعمل في بعض المتصفحات)
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            if (!audioPlayed) {
+                audio.play().catch(e => console.log("انتظار تفاعل المستخدم لتشغيل الصوت"));
+            }
+        }, 500);
+    });
+
+    // ========== منتجات الكتالوج ==========
+    const products = [
+        { id: 1, name: "باقة ورد ستان كلاسيك", category: "satin", price: 250, img: "images/IMG-20250921-WA0025.jpg", desc: "باقة أنيقة من الستان" },
+        { id: 2, name: "باقة ورد ستان فاخرة", category: "satin", price: 350, img: "images/IMG-20250929-WA0144.jpg", desc: "تصميم مميز" },
+        { id: 3, name: "باقة ورد ستان رومانسية", category: "satin", price: 280, img: "images/IMG-20251220-WA0064.jpg", desc: "مناسبة للهدايا" },
+        { id: 4, name: "باقة ورد فوم ناعمة", category: "foam", price: 180, img: "images/IMG-20251025-WA0084.jpg", desc: "باقة فوم بألوان زاهية" },
+        { id: 5, name: "باقة ورد صناعي أنيقة", category: "artificial", price: 150, img: "images/IMG-20251015-WA0002.jpg", desc: "ورد صناعي عالي الجودة" },
+        { id: 6, name: "باقة نيون مضيئة", category: "neon", price: 320, img: "images/WhatsApp%20Image%202026-01-10%20at%2011.27.15%20PM.jpeg", desc: "باقة نيون مميزة" },
+        { id: 7, name: "باقة عيدية مميزة", category: "eid", price: 200, img: "images/IMG-20251114-WA0160.jpg", desc: "لأعياد الميلاد" },
+        { id: 8, name: "باقة تذكارية", category: "memory", price: 250, img: "images/IMG-20251127-WA0099.jpg", desc: "لحفظ الذكريات" },
+        { id: 9, name: "باقة زفاف كلاسيك", category: "wedding", price: 500, img: "images/IMG-20251130-WA0375.jpg", desc: "باقة العروس" }
+    ];
+
+    // ========== سلة المشتريات ==========
+    let cart = JSON.parse(localStorage.getItem('sarlinCart')) || [];
+    function saveCart() { localStorage.setItem('sarlinCart', JSON.stringify(cart)); updateCartUI(); }
+    function updateCartUI() {
+        const container = document.getElementById('cartItemsContainer');
+        const totalSpan = document.getElementById('cartTotalPrice');
+        const badge = document.getElementById('cartCountBadge');
+        let total = 0, count = 0;
+        if (cart.length === 0) { container.innerHTML = '<p style="text-align:center; padding:20px;">السلة فارغة 🛒</p>'; totalSpan.innerHTML = 'الإجمالي: 0 جنيه'; badge.innerText = '0'; return; }
+        let html = '';
+        cart.forEach((item, idx) => {
+            total += item.price * item.qty;
+            count += item.qty;
+            html += `<div class="cart-item"><img class="cart-item-img" src="${item.img}" onerror="this.src='images/8.png'"><div class="cart-item-details"><div class="cart-item-title">${item.name}</div><div class="cart-item-price">${item.price} ج.م</div><div><button class="cart-qty-btn" onclick="changeQty(${idx}, -1)">-</button> ${item.qty} <button class="cart-qty-btn" onclick="changeQty(${idx}, 1)">+</button></div></div><button class="cart-item-remove" onclick="removeFromCart(${idx})"><i class="fas fa-trash"></i></button></div>`;
+        });
+        container.innerHTML = html;
+        totalSpan.innerHTML = `الإجمالي: ${total} جنيه`;
+        badge.innerText = count;
+    }
+    window.changeQty = function(idx, delta) {
+        let newQty = cart[idx].qty + delta;
+        if (newQty <= 0) cart.splice(idx, 1);
+        else cart[idx].qty = newQty;
+        saveCart();
+    };
+    window.removeFromCart = function(idx) { cart.splice(idx, 1); saveCart(); };
+    window.addToCart = function(product) {
+        let existing = cart.find(p => p.id === product.id);
+        if (existing) existing.qty++;
+        else cart.push({ ...product, qty: 1 });
+        saveCart();
+        showToast(`✅ تمت إضافة ${product.name} إلى السلة`);
+    };
+    function showToast(msg) { let d = document.createElement('div'); d.innerText = msg; d.style.cssText = 'position:fixed; bottom:20px; left:20px; background:#2d6a4f; color:white; padding:10px 20px; border-radius:30px; z-index:9999;'; document.body.appendChild(d); setTimeout(()=>d.remove(),2000); }
+    function toggleCart() { document.getElementById('cartSidebar').classList.toggle('open'); }
+    
+    // ========== الدفع الإلكتروني ==========
+    function openPaymentModal() {
+        if (cart.length === 0) { alert("السلة فارغة! أضف منتجات أولاً."); return; }
+        let total = cart.reduce((s,i)=> s + (i.price * i.qty), 0);
+        document.getElementById('paymentAmount').innerText = total;
+        document.getElementById('paymentModal').classList.add('active');
+    }
+    function closePaymentModal() {
+        document.getElementById('paymentModal').classList.remove('active');
+        document.getElementById('cardName').value = '';
+        document.getElementById('cardNumber').value = '';
+        document.getElementById('expiry').value = '';
+        document.getElementById('cvv').value = '';
+    }
+    function processPayment() {
+        const cardName = document.getElementById('cardName').value.trim();
+        const cardNumber = document.getElementById('cardNumber').value.trim();
+        const expiry = document.getElementById('expiry').value.trim();
+        const cvv = document.getElementById('cvv').value.trim();
+        
+        if (!cardName || !cardNumber || !expiry || !cvv) {
+            alert("❌ يرجى إدخال جميع بيانات البطاقة");
+            return;
+        }
+        if (cardNumber.replace(/\s/g, '').length < 13) {
+            alert("❌ رقم البطاقة غير صحيح");
+            return;
+        }
+        
+        let total = cart.reduce((s,i)=> s + (i.price * i.qty), 0);
+        alert(`✅ تم الدفع بنجاح! المبلغ: ${total} جنيه\nشكراً لتسوقك مع سارلنغ. سيتم تجهيز طلبك وإرساله خلال 24 ساعة.`);
+        cart = [];
+        saveCart();
+        closePaymentModal();
+        toggleCart();
+    }
+    
+    // ========== الكتالوج والفلترة ==========
+    let currentFilter = 'all', currentPage = 1, itemsPerPage = 6;
+    function renderCatalog() {
+        let filtered = currentFilter === 'all' ? products : products.filter(p => p.category === currentFilter);
+        document.getElementById('productsCount').innerHTML = `✨ عرض ${filtered.length} منتج ✨`;
+        let totalPages = Math.ceil(filtered.length / itemsPerPage);
+        let start = (currentPage-1)*itemsPerPage;
+        let paginated = filtered.slice(start, start+itemsPerPage);
+        let grid = document.getElementById('catalogGrid');
+        grid.innerHTML = paginated.map(p => `
+            <div class="product-card">
+                <div class="product-image"><img src="${p.img}" alt="${p.name}" onerror="this.src='images/8.png'"></div>
+                <div class="product-info">
+                    <div class="product-title">${p.name}</div>
+                    <div class="product-price">${p.price} جنيه</div>
+                    <button class="btn-order-cart" onclick="addToCart({id:${p.id}, name:'${p.name}', price:${p.price}, img:'${p.img}'})"><i class="fas fa-cart-plus"></i> أضف للسلة</button>
+                </div>
+            </div>
+        `).join('');
+        let pagesHtml = ''; for(let i=1;i<=totalPages;i++) pagesHtml += `<button class="page-btn ${i===currentPage?'active':''}" data-page="${i}">${i}</button>`;
+        document.getElementById('pagination').innerHTML = pagesHtml;
+        document.querySelectorAll('.page-btn').forEach(btn=>btn.addEventListener('click',function(){currentPage=parseInt(this.dataset.page);renderCatalog();window.scrollTo({top:document.querySelector('.catalog-section').offsetTop-50,behavior:'smooth'});}));
+    }
+    document.querySelectorAll('.filter-btn').forEach(btn=>btn.addEventListener('click',function(){document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));this.classList.add('active');currentFilter=this.dataset.filter;currentPage=1;renderCatalog();}));
+
+    // ========== التقييمات ==========
+    let reviews = JSON.parse(localStorage.getItem('sarlinReviews')) || [];
+    let currentRating = 0;
+    function updateStarsDisplay(selected) { document.querySelectorAll('.star').forEach(star=>{if(parseInt(star.dataset.value)<=selected)star.classList.add('selected');else star.classList.remove('selected');}); }
+    document.querySelectorAll('.star').forEach(star=>star.addEventListener('click',function(){currentRating=parseInt(this.dataset.value);updateStarsDisplay(currentRating);}));
+    window.submitReview=function(){
+        let name=document.getElementById('reviewerName').value.trim(), comment=document.getElementById('reviewComment').value.trim();
+        if(currentRating===0){alert("اختاري تقييم بالنجوم أولاً");return;}
+        if(!name||!comment){alert("اكتبي اسمك وتعليقك");return;}
+        reviews.unshift({id:Date.now(),name,rating:currentRating,comment,date:new Date().toLocaleDateString('ar-EG')});
+        localStorage.setItem('sarlinReviews',JSON.stringify(reviews));
+        displayReviews(); updateAverage();
+        document.getElementById('reviewerName').value=''; document.getElementById('reviewComment').value='';
+        currentRating=0; updateStarsDisplay(0);
+    };
+    function displayReviews(){
+        let container=document.getElementById('reviewsList');
+        if(reviews.length===0){container.innerHTML='<p style="text-align:center;">لا توجد تقييمات بعد</p>';return;}
+        container.innerHTML=reviews.map(r=>`<div class="review-item"><div><strong>🌸 ${r.name}</strong> <span>${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</span></div><p>${r.comment}</p><small>${r.date}</small></div>`).join('');
+    }
+    function updateAverage(){
+        if(reviews.length===0){document.getElementById('avgStarsDisplay').innerHTML='☆☆☆☆☆';document.getElementById('avgRatingValue').innerHTML='0.0';document.getElementById('totalReviews').innerHTML='0 تقييم';return;}
+        let sum=reviews.reduce((a,r)=>a+r.rating,0), avg=sum/reviews.length;
+        let full=Math.floor(avg), half=avg%1>=0.5;
+        let stars='★'.repeat(full); if(half)stars+='½'; stars+='☆'.repeat(5-Math.ceil(avg));
+        document.getElementById('avgStarsDisplay').innerHTML=stars;
+        document.getElementById('avgRatingValue').innerHTML=avg.toFixed(1);
+        document.getElementById('totalReviews').innerHTML=`${reviews.length} تقييم`;
+    }
+    displayReviews(); updateAverage();
+
+    // ========== نموذج الطلب ==========
+    document.getElementById('orderForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const username = document.getElementById('username').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const address = document.getElementById('address').value.trim();
+        if (username.length < 3) return alert('⚠️ اسم العميل يجب أن يكون 3 أحرف على الأقل');
+        if (!phone.match(/^01[0125][0-9]{8}$/)) return alert('⚠️ رقم الهاتف غير صحيح');
+        if (address.length < 5) return alert('⚠️ يرجى إدخال العنوان كاملاً');
+        alert('✅ تم استلام طلبك بنجاح! سنتواصل معك قريباً');
+        e.target.reset();
+        document.getElementById('fileName').innerText = "لم يتم اختيار ملف";
+    });
+    
+    const fileInput = document.getElementById('fileInput');
+    const fileNameSpan = document.getElementById('fileName');
+    fileInput.addEventListener('change', function() {
+        if (this.files && this.files.length > 0) {
+            fileNameSpan.textContent = this.files[0].name;
+            fileNameSpan.style.color = "#2d5a4e";
+            fileNameSpan.style.fontWeight = "bold";
+        } else {
+            fileNameSpan.textContent = "لم يتم اختيار ملف";
+            fileNameSpan.style.color = "#666";
+            fileNameSpan.style.fontWeight = "normal";
+        }
+    });
+
+    // العودة للأعلى
+    window.addEventListener('scroll',()=>{let btn=document.getElementById('backToTop');if(window.scrollY>300)btn.classList.add('visible');else btn.classList.remove('visible');});
+    document.getElementById('backToTop').addEventListener('click',(e)=>{e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});});
+
+    renderCatalog(); updateCartUI();
+    document.addEventListener('click',function(e){let sidebar=document.getElementById('cartSidebar'),icon=document.querySelector('.cart-icon-fixed');if(sidebar.classList.contains('open')&&!sidebar.contains(e.target)&&!icon.contains(e.target))sidebar.classList.remove('open');});
+</script>
+</body>
+</html>
